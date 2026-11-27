@@ -1,4 +1,5 @@
 // extensions/chrome/popup.js
+/* global ALETHEIA_API_BASE -- defined once in auth.js, which popup.html loads first (Issue #959) */
 // State management - use window.currentDomain as source of truth (Issue #217)
 window.currentDomain = null;
 const selectedDomains = new Set();
@@ -466,7 +467,7 @@ async function updateUserBar() {
 // ============================================================================
 
 // API endpoint (same as service-worker.js)
-const API_ENDPOINT = "https://api.aletheia.study/";
+const API_ENDPOINT = `${ALETHEIA_API_BASE}/`;
 const CLIENT_VERSION = "1.0";
 
 /**
@@ -647,7 +648,7 @@ async function handleFullPageClick() {
 // ============================================================================
 
 // Auth API endpoint (same host as analysis API)
-const AUTH_API_ENDPOINT = "https://api.aletheia.study/redeem-coupon";
+const AUTH_API_ENDPOINT = `${ALETHEIA_API_BASE}/redeem-coupon`;
 
 const couponToggle = document.getElementById('coupon-toggle');
 const couponArrow = document.getElementById('coupon-arrow');
@@ -762,8 +763,8 @@ function showCouponStatus(message, type) {
 // SUBSCRIPTION STATUS (Issue #366)
 // ============================================================================
 
-const SUBSCRIPTION_STATUS_URL = "https://api.aletheia.study/subscription-status";
-const CHECKOUT_URL = "https://api.aletheia.study/create-checkout-session";
+const SUBSCRIPTION_STATUS_URL = `${ALETHEIA_API_BASE}/subscription-status`;
+const CHECKOUT_URL = `${ALETHEIA_API_BASE}/create-checkout-session`;
 
 const subscriptionSection = document.getElementById('subscription-section');
 const subscriptionStatusEl = document.getElementById('subscription-status');

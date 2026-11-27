@@ -36,11 +36,14 @@ GITHUB_REPO_URL = "https://api.github.com/repos/martymcenroe/Aletheia"
 # CSRF state token lifetime
 STATE_TTL_SECONDS = 300  # 5 minutes
 
+# API host (CloudFlare Worker custom domain), Issue #959
+_API_BASE = "https://aletheia-api.thrivetech.ai"
+
 # Dashboard redirect target
-DASHBOARD_URL = "https://api.aletheia.study/admin/metrics.html"
+DASHBOARD_URL = f"{_API_BASE}/admin/metrics.html"
 
 # Callback URL for GitHub OAuth
-CALLBACK_URL = "https://api.aletheia.study/auth/github/callback"
+CALLBACK_URL = f"{_API_BASE}/auth/github/callback"
 
 # Credentials cache
 _github_credentials: dict | None = None

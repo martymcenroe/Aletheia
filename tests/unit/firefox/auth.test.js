@@ -82,7 +82,7 @@ function createAuthEnvironment(options = {}) {
 
   // Auth config from the source file (for test assertions)
   const authConfig = {
-    LAMBDA_AUTH_URL: 'https://api.aletheia.study'
+    LAMBDA_AUTH_URL: 'https://aletheia-api.thrivetech.ai'
   };
 
   return { browserMock, authConfig };

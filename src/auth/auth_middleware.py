@@ -162,7 +162,7 @@ _tier_config_service: TierConfigService | None = None
 _multi_window_counter: MultiWindowCounter | None = None
 
 # Upgrade URL for rate limit error responses
-_UPGRADE_URL = "https://aletheia.study/upgrade"
+_UPGRADE_URL = "https://aletheia.thrivetech.ai/upgrade"
 
 
 def _get_tier_config_service() -> TierConfigService:

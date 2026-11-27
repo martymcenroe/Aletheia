@@ -222,7 +222,7 @@ test.describe('E2E Auth Flow (#403)', () => {
 
         // 2. Set up route interception to capture outgoing Authorization header
         let capturedAuthHeader = null;
-        await context.route('**/api.aletheia.study/**', async (route) => {
+        await context.route('**/aletheia-api.thrivetech.ai/**', async (route) => {
             capturedAuthHeader = route.request().headers()['authorization'] || null;
             await route.fulfill({
                 status: 200,
@@ -240,7 +240,7 @@ test.describe('E2E Auth Flow (#403)', () => {
             // eslint-disable-next-line no-undef
             const headers = await getAuthHeaders();
             try {
-                const response = await fetch('https://api.aletheia.study/', {
+                const response = await fetch('https://aletheia-api.thrivetech.ai/', {
                     method: 'POST',
                     headers,
                     body: JSON.stringify({ text: 'auth-test' })

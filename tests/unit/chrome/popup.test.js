@@ -56,6 +56,11 @@ function createPopupEnvironment(options = {}) {
   // Set up AletheiaAuth mock
   window.AletheiaAuth = createAuthMockForWindow(window, { authenticated });
 
+  // In the real popup, auth.js (loaded first) defines ALETHEIA_API_BASE and
+  // popup.js derives its endpoints from it (Issue #959). auth.js is not
+  // evaluated here, so stand in for it.
+  window.ALETHEIA_API_BASE = 'https://api.test.invalid';
+
   // Execute popup.js in the window context
   window.eval(popupJs);
 

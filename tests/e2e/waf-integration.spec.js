@@ -5,7 +5,7 @@
 const { test, expect } = require('@playwright/test');
 
 // CloudFlare Worker URL (CloudFront deleted in #349)
-const API_URL = 'https://api.aletheia.study/';
+const API_URL = 'https://aletheia-api.thrivetech.ai/';
 
 test.describe('Header Enforcement (#95, #349)', () => {
 

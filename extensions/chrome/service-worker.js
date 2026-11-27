@@ -2,7 +2,12 @@
 // Chrome Manifest V3 version
 
 // [CV-7] CONSTANTS - WIRED TO CLOUDFLARE (Worker-proxied, rate-limited)
-const API_ENDPOINT = "https://api.aletheia.study/";
+// API base URL for the service worker context (Issue #959). The worker cannot
+// load auth.js, so this is the one other copy of the definition in auth.js;
+// manifest.json's host_permissions must match. tests/unit/test_extension_hosts.py
+// fails if any copy disagrees or if a host is written anywhere else.
+const ALETHEIA_API_BASE = 'https://aletheia-api.thrivetech.ai';
+const API_ENDPOINT = `${ALETHEIA_API_BASE}/`;
 
 // [#95] Client version for Lambda header validation (Issue #349: moved from WAF to Lambda)
 const CLIENT_VERSION = "1.0";
@@ -32,7 +37,7 @@ async function renewJwt() {
         if (!local.aletheiaRefreshToken) return null;
 
         try {
-            const response = await fetch("https://api.aletheia.study/auth/refresh", {
+            const response = await fetch(`${ALETHEIA_API_BASE}/auth/refresh`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ aletheiaRefreshToken: local.aletheiaRefreshToken })

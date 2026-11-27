@@ -45,12 +45,13 @@ STRIPE_WEBHOOK_SECRET_NAME = os.environ.get(
     "STRIPE_WEBHOOK_SECRET_NAME", "aletheia/stripe-webhook-secret-test"
 )
 
-# URLs
+# URLs (defaults point at the site host, Issue #959)
+_SITE_BASE = "https://aletheia.thrivetech.ai"
 SUCCESS_URL = os.environ.get(
-    "STRIPE_SUCCESS_URL", "https://aletheia.study/upgrade-success"
+    "STRIPE_SUCCESS_URL", f"{_SITE_BASE}/upgrade-success"
 )
 CANCEL_URL = os.environ.get(
-    "STRIPE_CANCEL_URL", "https://aletheia.study/upgrade-cancel"
+    "STRIPE_CANCEL_URL", f"{_SITE_BASE}/upgrade-cancel"
 )
 
 # Lazy clients
