@@ -1,6 +1,6 @@
 # CLAUDE.md - Aletheia Project
 
-**Workflow:** Full AssemblyZero workflow. Read `C:\Users\mcwiz\Projects\AssemblyZero\WORKFLOW.md`.
+**Workflow:** Full AssemblyZero workflow. Read `\\wsl.localhost\Ubuntu\home\mcwiz\Projects\AssemblyZero\WORKFLOW.md`.
 
 ---
 
