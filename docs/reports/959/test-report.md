@@ -2,11 +2,11 @@
 
 | Test | Check | Result |
 |---|---|---|
-| T1 | `poetry run pytest -q` in the worktree, 2026-11-13 | 979 passed, 3 skipped, 4 deselected (the opt-in `live` tests). The 18 new tests in `tests/unit/test_extension_hosts.py` are among the passes |
-| T2 | `npm test` (`vitest run`) in the worktree, 2026-11-13 3:15 PM Central | **Incomplete.** 15 of 16 test files ran: 361 passed, 4 skipped, 0 failed. `tests/unit/firefox/auth.test.js` never ran: its fork worker failed to start (`[vitest-pool-runner]: Timeout waiting for worker to respond`) while the machine's load average was about 43 from other work. A rerun with `npx vitest run --maxWorkers=1` at 3:17 PM Central started no worker at all (16 timeouts, "no tests"). T2 needs one more run of that file |
+| T1 | `poetry run pytest -q` in the worktree, 2026-11-28 after merging `origin/main` | 979 passed, 3 skipped, 4 deselected (the opt-in `live` tests). The 18 new tests in `tests/unit/test_extension_hosts.py` are among the passes. Same counts as the first run on 2026-11-13 |
+| T2 | `npx vitest run` in the worktree, 2026-11-28 11:03 AM Central, after merging `origin/main` | **Pass.** 16 of 16 test files: 379 passed, 4 skipped, 0 failed. `tests/unit/firefox/auth.test.js` run alone first at 10:49 AM Central: 18 passed. The 2026-11-13 runs on the Windows drive had failed to start their workers under load (15 of 16 files, then none); on Ubuntu's disk the whole suite took 6.21 s |
 | T3 | Old host put back by hand, one file at a time, then restored | See below |
 | T4 | `git grep -n 'aletheia\.study' -- extensions src static provision.sh` | One line: `extensions/firefox/manifest.json:21`, the gecko ID. The issue expected "two Firefox gecko ID lines", but the ID appears on one line only |
-| Lint | `npx eslint extensions/ --max-warnings 0`; `poetry run ruff check tests/unit/test_extension_hosts.py src/` | Both clean |
+| Lint | `npm run lint` (`eslint extensions/ --max-warnings 0`); `poetry run ruff check src/ tests/` (CI's scope), 2026-11-28 | Both clean. `ruff check .` reports 10 findings in `tools/`, the same as on `main` and outside this change: see #981 |
 
 ## T3: each R5 test fails when an old host returns
 
@@ -23,4 +23,4 @@ Both files were restored. Afterwards `git diff` was empty against the staged cha
 | `tests/unit/chrome/popup.test.js` | Yes, passed |
 | `tests/unit/firefox/popup.test.js` | Yes, passed |
 | `tests/unit/firefox/service-worker.test.js` | Yes, passed |
-| `tests/unit/firefox/auth.test.js` | No, worker never started |
+| `tests/unit/firefox/auth.test.js` | Yes, passed (2026-11-28; its worker never started on 2026-11-13) |
