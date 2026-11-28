@@ -184,7 +184,7 @@ class TestMetricsResponse:
         event = _make_event(token=token)
         result = handle_metrics_request(event)
 
-        assert result["headers"]["Access-Control-Allow-Origin"] == "https://aletheia.study"
+        assert result["headers"]["Access-Control-Allow-Origin"] == "https://aletheia.thrivetech.ai"
 
 
 # --------------------------------------------------------------------------- #

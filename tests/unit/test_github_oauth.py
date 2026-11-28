@@ -275,7 +275,9 @@ class TestHandleGitHubCallback:
         response = handle_github_callback({"code": "test-code", "state": state})
 
         assert response["statusCode"] == 302
-        assert "api.aletheia.study/admin/metrics.html" in response["headers"]["Location"]
+        assert response["headers"]["Location"].startswith(
+            "https://aletheia-api.thrivetech.ai/admin/metrics.html"
+        )
         assert response["headers"]["Cache-Control"] == "no-store"
 
     @patch("src.auth.github_oauth.requests.get")

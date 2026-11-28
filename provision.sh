@@ -36,6 +36,9 @@ STRIPE_WEBHOOK_SECRET_NAME="aletheia/stripe-webhook-secret"
 STRIPE_PRICE_ID="price_1T3sjCARfOsdSf7sfarT8Reo"
 GITHUB_SECRET_NAME="aletheia/github-oauth"
 LAYER_NAME="${APP_NAME}Dependencies"
+# Issue #959: the API host (CloudFlare Worker custom domain), the only CORS
+# origin the Lambda Function URLs allow. Named once here.
+API_ORIGIN="https://aletheia-api.thrivetech.ai"
 
 # Issue #351: Read CloudFlare origin secret from SSM Parameter Store (never in git)
 ORIGIN_SECRET=$(aws ssm get-parameter --name "/aletheia/cloudflare-origin-secret" --with-decryption --query Parameter.Value --output text --region "$REGION" 2>/dev/null || echo "")
@@ -613,11 +616,11 @@ echo "[8/10] Configuring Function URLs..."
 aws lambda create-function-url-config \
     --function-name "$FUNC_NAME" \
     --auth-type NONE \
-    --cors "AllowOrigins=['https://api.aletheia.study'],AllowMethods=['POST'],AllowHeaders=['Content-Type']" \
+    --cors "AllowOrigins=['${API_ORIGIN}'],AllowMethods=['POST'],AllowHeaders=['Content-Type']" \
     --region "$REGION" 2>/dev/null || \
 aws lambda update-function-url-config \
     --function-name "$FUNC_NAME" \
-    --cors "AllowOrigins=['https://api.aletheia.study'],AllowMethods=['POST'],AllowHeaders=['Content-Type']" \
+    --cors "AllowOrigins=['${API_ORIGIN}'],AllowMethods=['POST'],AllowHeaders=['Content-Type']" \
     --region "$REGION" >/dev/null
 
 aws lambda add-permission \
@@ -638,11 +641,11 @@ FUNC_URL=$(aws lambda get-function-url-config \
 aws lambda create-function-url-config \
     --function-name "$AUTH_FUNC_NAME" \
     --auth-type NONE \
-    --cors "AllowOrigins=['https://api.aletheia.study'],AllowMethods=['POST','GET'],AllowHeaders=['Content-Type','Authorization']" \
+    --cors "AllowOrigins=['${API_ORIGIN}'],AllowMethods=['POST','GET'],AllowHeaders=['Content-Type','Authorization']" \
     --region "$REGION" 2>/dev/null || \
 aws lambda update-function-url-config \
     --function-name "$AUTH_FUNC_NAME" \
-    --cors "AllowOrigins=['https://api.aletheia.study'],AllowMethods=['POST','GET'],AllowHeaders=['Content-Type','Authorization']" \
+    --cors "AllowOrigins=['${API_ORIGIN}'],AllowMethods=['POST','GET'],AllowHeaders=['Content-Type','Authorization']" \
     --region "$REGION" >/dev/null
 
 aws lambda add-permission \

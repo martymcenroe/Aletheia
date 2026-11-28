@@ -327,7 +327,7 @@ def _build_response(status_code: int, body: dict) -> dict:
         "statusCode": status_code,
         "headers": {
             "Content-Type": "application/json",
-            "Access-Control-Allow-Origin": "https://aletheia.study",
+            "Access-Control-Allow-Origin": "https://aletheia.thrivetech.ai",
         },
         "body": json.dumps(body),
     }

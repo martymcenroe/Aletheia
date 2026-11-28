@@ -1,4 +1,5 @@
 // extensions/firefox/popup.js
+/* global ALETHEIA_API_BASE -- defined once in auth.js, which popup.html loads first (Issue #959) */
 // Firefox MV3 - uses browser.* API
 // See: docs/1206-firefox-oauth.md
 
@@ -392,7 +393,7 @@ async function updateUserBar() {
 // ============================================================================
 
 // API endpoint (same as service-worker.js)
-const API_ENDPOINT = "https://api.aletheia.study/";
+const API_ENDPOINT = `${ALETHEIA_API_BASE}/`;
 const CLIENT_VERSION = "1.0";
 
 /**
@@ -571,7 +572,7 @@ async function handleFullPageClick() {
 // COUPON REDEMPTION (Issue #367)
 // ============================================================================
 
-const AUTH_API_ENDPOINT = "https://api.aletheia.study/redeem-coupon";
+const AUTH_API_ENDPOINT = `${ALETHEIA_API_BASE}/redeem-coupon`;
 
 const couponToggle = document.getElementById('coupon-toggle');
 const couponArrow = document.getElementById('coupon-arrow');

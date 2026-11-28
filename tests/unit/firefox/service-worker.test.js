@@ -697,8 +697,8 @@ describe('Error Handling (Firefox)', () => {
 describe('START_OAUTH Handler (Issue #396)', () => {
   let env;
   const AUTH_URL = 'https://www.linkedin.com/oauth/v2/authorization?client_id=test&state=test-state-123';
-  const CALLBACK_URL = 'https://api.aletheia.study/auth/callback';
-  const LAMBDA_AUTH_URL = 'https://api.aletheia.study';
+  const CALLBACK_URL = 'https://aletheia-api.thrivetech.ai/auth/callback';
+  const LAMBDA_AUTH_URL = 'https://aletheia-api.thrivetech.ai';
   const CSRF_STATE = 'test-state-123';
 
   beforeEach(() => {

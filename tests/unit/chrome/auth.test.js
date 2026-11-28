@@ -513,7 +513,7 @@ describe('OAuth Flow', () => {
     if (global.window.AletheiaAuth) {
       await global.window.AletheiaAuth.initiateLogin();
       const call = chromeMock.runtime.sendMessage.mock.calls[0][0];
-      expect(call.lambdaAuthUrl).toContain('api.aletheia.study');
+      expect(call.lambdaAuthUrl).toBe('https://aletheia-api.thrivetech.ai');
     }
   });
 

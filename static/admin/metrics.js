@@ -7,7 +7,7 @@
  */
 /* exported loginWithGitHub, logout */
 
-const API_BASE = 'https://api.aletheia.study';
+const API_BASE = 'https://aletheia-api.thrivetech.ai';
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
 const RETRY_INTERVAL_MS = 30 * 1000; // 30 seconds
 

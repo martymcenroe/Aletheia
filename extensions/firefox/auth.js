@@ -17,6 +17,13 @@
 // CONFIGURATION
 // =============================================================================
 
+// API base URL for the popup context (Issue #959). popup.html loads auth.js
+// before popup.js, so popup.js derives every endpoint from this constant.
+// The background script runs in its own context and carries the one other copy;
+// manifest.json's host_permissions must match. tests/unit/test_extension_hosts.py
+// fails if any copy disagrees or if a host is written anywhere else.
+const ALETHEIA_API_BASE = 'https://aletheia-api.thrivetech.ai';
+
 const AUTH_CONFIG = {
     // Set to true for automated tests (returns deterministic mock tokens)
     MOCK_MODE: false,
@@ -25,7 +32,7 @@ const AUTH_CONFIG = {
     AUTH_URL: 'https://www.linkedin.com/oauth/v2/authorization',
 
     // Auth endpoint (routed through CloudFlare Worker to Auth Lambda)
-    LAMBDA_AUTH_URL: 'https://api.aletheia.study',
+    LAMBDA_AUTH_URL: ALETHEIA_API_BASE,
 
     // LinkedIn OAuth scopes (minimal - r_liteprofile only)
     SCOPES: 'openid profile',

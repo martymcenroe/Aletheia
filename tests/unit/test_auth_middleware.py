@@ -913,7 +913,7 @@ class TestMiddlewareRateLimitWithTier:
             "window": "hourly",
             "resets_at": "2026-02-16T15:00:00Z",
             "resets_in_seconds": 1800,
-            "upgrade_url": "https://aletheia.study/upgrade",
+            "upgrade_url": "https://aletheia.thrivetech.ai/upgrade",
         }
 
         with (
@@ -1026,7 +1026,7 @@ class TestRateLimitResponse:
         )
         body = build_rate_limit_error_response(result)
         assert "upgrade_url" in body
-        assert "aletheia.study" in body["upgrade_url"]
+        assert body["upgrade_url"] == "https://aletheia.thrivetech.ai/upgrade"
 
     def test_service_unavailable_response(self):
         """SERVICE_UNAVAILABLE produces retry message instead of 429 fields."""

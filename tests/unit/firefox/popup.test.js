@@ -73,6 +73,11 @@ function createPopupEnvironment(options = {}) {
   // Using mock allows spy verification in tests
   window.AletheiaAuth = createAuthMock(authenticated);
 
+  // In the real popup, auth.js (loaded first) defines ALETHEIA_API_BASE and
+  // popup.js derives its endpoints from it (Issue #959). auth.js is not
+  // evaluated here, so stand in for it.
+  window.ALETHEIA_API_BASE = 'https://api.test.invalid';
+
   // Execute popup.js if it exists
   if (popupJs) {
     try {
