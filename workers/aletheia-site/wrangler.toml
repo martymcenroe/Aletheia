@@ -1,0 +1,9 @@
+name = "aletheia-site"
+main = "worker.js"
+compatibility_date = "2026-02-16"
+workers_dev = false
+
+# Issue #961: the site, passed through to GitHub Pages. One level deep, so Universal SSL covers it.
+routes = [
+  { pattern = "aletheia.thrivetech.ai", custom_domain = true },
+]
