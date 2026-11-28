@@ -72,7 +72,7 @@ poetry run python tools/cws_image_pad.py \
 When telling the operator the output path, return a clickable markdown link (per memory `feedback-clickable-paths`):
 
 ```
-[cws-image-N-slug.png](file:///C:/Users/mcwiz/Projects/Aletheia/screenshots/cws/cws-image-N-slug.png)
+[cws-image-N-slug.png](file://///wsl.localhost/Ubuntu/home/mcwiz/Projects/Aletheia/screenshots/cws/cws-image-N-slug.png)
 ```
 
 Bare Windows paths don't auto-link in Claude Code.

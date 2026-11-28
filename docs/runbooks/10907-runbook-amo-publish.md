@@ -384,7 +384,7 @@ Use this to run a version in your own Firefox before, or instead of, the public 
 
 **Signing a number here spends it.** AMO version numbers are unique across the listed and unlisted channels. Once `X.Y.Z` is signed here, the public listing cannot ship `X.Y.Z`: bump both manifests per §13 before the listed submission (§6).
 
-1. **Agent: verify the ZIP.** Say `Run amo build`. The agent runs §4 and hands you the path, `C:\Users\mcwiz\Projects\Aletheia\dist\aletheia-firefox-vX.Y.Z.zip`. Look for: the agent reports 14 entries, forward slashes, and the manifest version you mean to sign. If it reports anything else, it fixes and rebuilds before you continue.
+1. **Agent: verify the ZIP.** Say `Run amo build`. The agent runs §4 and hands you the path, `\\wsl.localhost\Ubuntu\home\mcwiz\Projects\Aletheia\dist\aletheia-firefox-vX.Y.Z.zip`. Look for: the agent reports 14 entries, forward slashes, and the manifest version you mean to sign. If it reports anything else, it fixes and rebuilds before you continue.
 2. **Sign in** to the Developer Hub per §1.
 3. **Check the number is free.** Open `https://addons.mozilla.org/developers/addon/aletheia-ai/versions/`. Look for: `X.Y.Z` is not in the table. If it is there, stop: bump per §13 and return to step 1.
 4. **Start the upload.** On that page, click **Upload a New Version**.
@@ -393,7 +393,7 @@ Use this to run a version in your own Firefox before, or instead of, the public 
 7. **Answer the source-code question** as in §6 step 6: **No**, with the repo link.
 8. **Submit.** Click **Submit Version**. Look for: AMO confirms the version was submitted. If an error appears instead, give the agent its text.
 9. **Wait for signing.** Usually a few minutes; AMO emails the account when it finishes. Reload the versions page. Look for: `X.Y.Z` with a file whose name ends in `.xpi`. If nothing has changed after an hour, tell the agent.
-10. **Download the signed file.** Click `X.Y.Z` on the versions page, then the `.xpi` file link. Save it to `C:\Users\mcwiz\Projects\Aletheia\dist\`.
+10. **Download the signed file.** Click `X.Y.Z` on the versions page, then the `.xpi` file link. Save it to `\\wsl.localhost\Ubuntu\home\mcwiz\Projects\Aletheia\dist\`.
 11. **Install it.** In Firefox, open `about:addons`, click the gear icon, choose **Install Add-on From File…**, pick the `.xpi`, and accept the permission prompt. It installs over the store version in place. Look for: Aletheia shows `X.Y.Z` in `about:addons`. If Firefox says the file is corrupt or could not be verified, you picked the unsigned ZIP or a partial download: download again from step 10.
 12. **Test it** with §11.smoke-test, all six steps.
 13. **Tell the agent the result.** The agent reads the server logs for the test window, records the result on the release issue, and corrects this section if any step differed from what you saw.

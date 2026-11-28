@@ -272,7 +272,7 @@ def generate_digest():
 
 ### Bash Rules (MANDATORY)
 - ONE command per Bash call
-- Use absolute paths: `/c/Users/mcwiz/Projects/Aletheia/`
+- Use absolute paths: `/home/mcwiz/Projects/Aletheia/`
 - Use `git -C /path` instead of `cd /path && git`
 - **BANNED:** `&&`, `|`, `;`
 
