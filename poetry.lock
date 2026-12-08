@@ -1602,14 +1602,14 @@ files = [
 
 [[package]]
 name = "stripe"
-version = "16.0.0"
+version = "17.1.0"
 description = "Python bindings for the Stripe API"
 optional = false
 python-versions = ">=3.9"
 groups = ["main"]
 files = [
-    {file = "stripe-16.0.0-py3-none-any.whl", hash = "sha256:6a401baf2fc19c59ccb59005e674f8da8fa256e8db319ad8c50292f4cddf8c26"},
-    {file = "stripe-16.0.0.tar.gz", hash = "sha256:5016068d54aebb43e61b3c377ef45bede4e0b4eb1817d7a12af81630c55a23d2"},
+    {file = "stripe-17.1.0-py3-none-any.whl", hash = "sha256:c8089bacd9f7d95b62e3f4c0fc6cb5dc719eb09b9d09c6ff330800d36bf8b6eb"},
+    {file = "stripe-17.1.0.tar.gz", hash = "sha256:767b8e0f350b2b00fae7f8fbe7e28d4c215aac23529c833f0e77ec20c5f3bb48"},
 ]
 
 [package.dependencies]
@@ -1863,4 +1863,4 @@ test = ["pytest", "pytest-cov"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.12"
-content-hash = "c0f31a07a479ce2932b33ed1690f032d36f98daf89316aeafc2d7b76f8670cfc"
+content-hash = "c24aee19ccb18d96556f467149fb8ff5cd8f5f9b5856da9d1564df906d696223"
